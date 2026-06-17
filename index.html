@@ -1,0 +1,726 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Eagle Services — Site-uri & Reclame pentru afaceri locale</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,500&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --cream: #FAF6EE;
+    --cream-deep: #F2EBDA;
+    --paper: #FFFFFF;
+    --navy: #16294A;
+    --navy-soft: #2C4066;
+    --ink: #20242E;
+    --ink-soft: #5B6275;
+    --gold: #C99A3E;
+    --gold-light: #E8C893;
+    --gold-pale: #F6E8C9;
+    --line: #E6DDC8;
+    --green: #3C7A5C;
+    --radius: 14px;
+    --maxw: 1180px;
+  }
+
+  *{ box-sizing: border-box; }
+  html{ scroll-behavior: smooth; }
+  body{
+    margin:0;
+    background: var(--cream);
+    color: var(--ink);
+    font-family: 'Inter', sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+  h1,h2,h3,.display{
+    font-family: 'Fraunces', serif;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+    color: var(--navy);
+    margin: 0;
+  }
+  a{ color: inherit; text-decoration: none; }
+  img{ max-width:100%; display:block; }
+  .wrap{ max-width: var(--maxw); margin: 0 auto; padding: 0 28px; }
+  .eyebrow{
+    font-family:'Inter',sans-serif; font-weight:700; font-size:12.5px;
+    letter-spacing: 0.14em; text-transform: uppercase; color: var(--gold);
+  }
+  button{ font-family: inherit; cursor: pointer; border:none; }
+
+  /* ===== NAV ===== */
+  header{
+    position: sticky; top:0; z-index: 50;
+    background: rgba(250,246,238,0.92);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid var(--line);
+  }
+  .nav{
+    display:flex; align-items:center; justify-content:space-between;
+    padding: 16px 28px; max-width: var(--maxw); margin:0 auto;
+  }
+  .brand{ display:flex; align-items:center; gap:10px; }
+  .brand-mark{
+    width:38px; height:38px; border-radius:50%;
+    border: 1.6px solid var(--gold);
+    display:flex; align-items:center; justify-content:center;
+    font-family:'Fraunces',serif; font-weight:700; color:var(--gold); font-size:17px;
+  }
+  .brand-name{ font-family:'Fraunces',serif; font-weight:600; font-size:19px; color:var(--navy); }
+  .navlinks{ display:flex; gap:28px; align-items:center; }
+  .navlinks a{
+    font-size: 14.5px; font-weight:600; color: var(--ink-soft);
+    transition: color .15s;
+  }
+  .navlinks a:hover{ color: var(--navy); }
+  .cart-btn{
+    display:flex; align-items:center; gap:8px;
+    background: var(--navy); color:#fff; padding:10px 18px;
+    border-radius: 30px; font-weight:600; font-size:14px;
+    position: relative;
+  }
+  .cart-count{
+    background: var(--gold); color: var(--navy); font-weight:800;
+    font-size: 11px; min-width:18px; height:18px; border-radius:50%;
+    display:flex; align-items:center; justify-content:center;
+    position:absolute; top:-6px; right:-6px;
+  }
+  .navlinks-mobile-toggle{ display:none; }
+
+  /* ===== HERO ===== */
+  .hero{
+    padding: 88px 0 72px;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero .wrap{
+    display:grid; grid-template-columns: 1.1fr 0.9fr; gap: 56px; align-items:center;
+  }
+  .hero h1{
+    font-size: 50px; line-height: 1.06; margin-bottom: 22px;
+  }
+  .hero h1 em{
+    font-style: italic; color: var(--gold);
+  }
+  .hero p.lead{
+    font-size: 17.5px; line-height:1.6; color: var(--ink-soft);
+    max-width: 480px; margin-bottom: 30px;
+  }
+  .hero-ctas{ display:flex; gap:14px; flex-wrap:wrap; }
+  .btn-primary{
+    background: var(--navy); color:#fff; padding: 15px 26px;
+    border-radius: 10px; font-weight:700; font-size:15px;
+    display:inline-flex; align-items:center; gap:8px;
+    transition: transform .15s, box-shadow .15s;
+    box-shadow: 0 6px 18px rgba(22,41,74,0.18);
+  }
+  .btn-primary:hover{ transform: translateY(-2px); }
+  .btn-ghost{
+    background: transparent; color: var(--navy); padding: 15px 22px;
+    border-radius: 10px; font-weight:700; font-size:15px;
+    border: 1.5px solid var(--navy-soft);
+  }
+  .hero-stats{
+    display:flex; gap: 30px; margin-top: 40px; flex-wrap: wrap;
+  }
+  .hero-stat .num{ font-family:'Fraunces',serif; font-size:26px; font-weight:700; color:var(--navy); }
+  .hero-stat .lbl{ font-size: 12.5px; color: var(--ink-soft); margin-top:2px; }
+
+  /* signature network graphic */
+  .signature-wrap{
+    position: relative; aspect-ratio: 1/1; max-width: 440px; margin: 0 auto;
+  }
+  svg.network{ width:100%; height:100%; }
+  .net-node{ fill: var(--gold); }
+  .net-line{ stroke: var(--gold-light); stroke-width: 1.2; opacity: 0.65; }
+  .net-core{ fill: var(--navy); }
+  .net-core-ring{ fill:none; stroke: var(--gold); stroke-width: 1.6; }
+  .net-label{
+    font-family:'Fraunces',serif; font-weight:700; fill: var(--gold-pale);
+    font-size: 15px;
+  }
+
+  /* ===== SECTION SHELL ===== */
+  section{ padding: 80px 0; }
+  .section-head{ max-width: 620px; margin-bottom: 48px; }
+  .section-head h2{ font-size: 36px; margin-top:10px; line-height:1.15; }
+  .section-head p{ color: var(--ink-soft); font-size: 16px; margin-top:14px; line-height:1.6; }
+  .alt-bg{ background: var(--cream-deep); }
+
+  /* ===== PACKAGES ===== */
+  .packages{ display:grid; grid-template-columns: repeat(3,1fr); gap: 22px; }
+  .pkg-card{
+    background: var(--paper); border-radius: var(--radius);
+    border: 1px solid var(--line); padding: 32px 28px;
+    display:flex; flex-direction:column;
+    position: relative; transition: transform .18s, box-shadow .18s;
+  }
+  .pkg-card:hover{ transform: translateY(-4px); box-shadow: 0 16px 32px rgba(22,41,74,0.08); }
+  .pkg-card.featured{ border: 1.6px solid var(--gold); }
+  .pkg-tag{
+    position:absolute; top:-13px; left: 28px;
+    background: var(--gold); color: var(--navy); font-weight:800;
+    font-size: 11.5px; letter-spacing:0.06em; text-transform:uppercase;
+    padding: 5px 12px; border-radius: 20px;
+  }
+  .pkg-name{ font-size: 22px; margin-top: 12px; }
+  .pkg-price{
+    font-family:'Fraunces',serif; font-size: 30px; font-weight:700;
+    color: var(--navy); margin: 14px 0 4px;
+  }
+  .pkg-price span{ font-size:14px; font-weight:500; color: var(--ink-soft); font-family:'Inter',sans-serif;}
+  .pkg-desc{ font-size: 14px; color: var(--ink-soft); margin-bottom: 20px; line-height:1.5; }
+  .pkg-features{ list-style:none; padding:0; margin: 0 0 26px; flex-grow:1; }
+  .pkg-features li{
+    font-size: 14px; padding: 8px 0 8px 24px; position: relative;
+    color: var(--ink); border-bottom: 1px solid var(--cream-deep);
+  }
+  .pkg-features li:last-child{ border-bottom:none; }
+  .pkg-features li::before{
+    content:'✓'; position:absolute; left:0; top:8px;
+    color: var(--green); font-weight:800; font-size:13px;
+  }
+  .pkg-add-btn{
+    background: var(--navy); color:#fff; padding: 13px 18px;
+    border-radius: 9px; font-weight:700; font-size:14.5px; width:100%;
+    transition: background .15s;
+  }
+  .pkg-add-btn:hover{ background: var(--navy-soft); }
+  .pkg-card.featured .pkg-add-btn{ background: var(--gold); color: var(--navy); }
+  .pkg-card.featured .pkg-add-btn:hover{ background: var(--gold-light); }
+
+  /* ===== ADS SECTIONS ===== */
+  .ads-grid{ display:grid; grid-template-columns: repeat(3,1fr); gap: 22px; }
+  .ads-card{
+    background: var(--navy); border-radius: var(--radius);
+    padding: 34px 28px; color: #fff; position:relative; overflow:hidden;
+  }
+  .ads-card::before{
+    content:''; position:absolute; top:-40px; right:-40px;
+    width:140px; height:140px; border-radius:50%;
+    background: radial-gradient(circle, rgba(201,154,62,0.25), transparent 70%);
+  }
+  .ads-icon{
+    width:44px; height:44px; border-radius:10px;
+    background: rgba(201,154,62,0.16); border: 1px solid rgba(201,154,62,0.4);
+    display:flex; align-items:center; justify-content:center;
+    margin-bottom: 18px;
+  }
+  .ads-card h3{ color:#fff; font-size:21px; margin-bottom:10px; }
+  .ads-card p{ color: rgba(255,255,255,0.72); font-size:14px; line-height:1.55; margin-bottom:20px; }
+  .ads-price-row{
+    display:flex; align-items:baseline; gap:8px; margin-bottom: 22px;
+    border-top: 1px solid rgba(255,255,255,0.14); padding-top:16px;
+  }
+  .ads-price{ font-family:'Fraunces',serif; font-size:24px; font-weight:700; color: var(--gold-light); }
+  .ads-price-note{ font-size:12.5px; color: rgba(255,255,255,0.55); }
+  .ads-cta{
+    background: var(--gold); color: var(--navy); padding:12px 18px;
+    border-radius:9px; font-weight:700; font-size:14px; width:100%;
+    display:block; text-align:center;
+  }
+
+  /* ===== HOW IT WORKS ===== */
+  .steps{ display:grid; grid-template-columns: repeat(4,1fr); gap:24px; }
+  .step{ position:relative; padding-left: 0; }
+  .step-num{
+    font-family:'Fraunces',serif; font-size:42px; font-weight:700;
+    color: var(--gold-pale); -webkit-text-stroke: 1.5px var(--gold);
+    margin-bottom: 8px; display:block;
+  }
+  .step h3{ font-size:17px; margin-bottom:8px; }
+  .step p{ font-size:14px; color:var(--ink-soft); line-height:1.55; }
+
+  /* ===== FOOTER / CONTACT ===== */
+  footer{ background: var(--navy); color:#fff; padding: 64px 0 32px; }
+  .footer-top{ display:grid; grid-template-columns: 1.3fr 1fr 1fr; gap: 48px; margin-bottom:48px; }
+  footer h3{ color:#fff; font-size:15px; margin-bottom:16px; letter-spacing:0.04em; text-transform:uppercase; font-family:'Inter',sans-serif; font-weight:700;}
+  .footer-brand .brand-name{ color:#fff; }
+  footer p{ color: rgba(255,255,255,0.65); font-size:14.5px; line-height:1.6; margin: 0 0 8px;}
+  footer a.flink{ color: rgba(255,255,255,0.8); display:block; padding:5px 0; font-size:14.5px; }
+  footer a.flink:hover{ color: var(--gold-light); }
+  .footer-bottom{
+    border-top:1px solid rgba(255,255,255,0.14); padding-top:24px;
+    display:flex; justify-content:space-between; flex-wrap:wrap; gap:10px;
+    font-size:13px; color: rgba(255,255,255,0.5);
+  }
+
+  /* ===== CART DRAWER ===== */
+  .cart-overlay{
+    position:fixed; inset:0; background: rgba(22,41,74,0.45);
+    z-index: 90; opacity:0; pointer-events:none; transition: opacity .25s;
+  }
+  .cart-overlay.open{ opacity:1; pointer-events:auto; }
+  .cart-drawer{
+    position:fixed; top:0; right:0; height:100%; width:400px; max-width:92vw;
+    background: var(--paper); z-index: 91; box-shadow: -10px 0 30px rgba(0,0,0,0.15);
+    transform: translateX(100%); transition: transform .3s ease;
+    display:flex; flex-direction:column;
+  }
+  .cart-drawer.open{ transform: translateX(0); }
+  .cart-head{
+    padding: 22px 24px; border-bottom:1px solid var(--line);
+    display:flex; justify-content:space-between; align-items:center;
+  }
+  .cart-head h3{ font-size:19px; }
+  .cart-close{ background:none; font-size:22px; color: var(--ink-soft); line-height:1;}
+  .cart-items{ flex-grow:1; overflow-y:auto; padding: 16px 24px; }
+  .cart-item{
+    display:flex; justify-content:space-between; align-items:flex-start;
+    padding: 16px 0; border-bottom: 1px solid var(--cream-deep);
+    gap: 12px;
+  }
+  .cart-item-name{ font-weight:700; font-size:14.5px; color:var(--navy); }
+  .cart-item-meta{ font-size:12.5px; color: var(--ink-soft); margin-top:3px; }
+  .cart-item-price{ font-weight:700; font-size:14.5px; color: var(--navy); white-space:nowrap; }
+  .cart-item-remove{ background:none; color: #B5495B; font-size:12.5px; font-weight:600; margin-top:6px;}
+  .cart-empty{ text-align:center; color: var(--ink-soft); padding: 60px 20px; font-size:14.5px; }
+  .cart-footer{ padding: 20px 24px 26px; border-top:1px solid var(--line); }
+  .cart-total-row{ display:flex; justify-content:space-between; font-size:15px; margin-bottom:16px; font-weight:700; color:var(--navy);}
+  .cart-checkout-btn{
+    background: var(--navy); color:#fff; width:100%; padding:14px;
+    border-radius:9px; font-weight:700; font-size:15px;
+  }
+
+  /* ===== DISCOUNT MODAL ===== */
+  .modal-overlay{
+    position:fixed; inset:0; background: rgba(22,41,74,0.55);
+    z-index: 100; display:flex; align-items:center; justify-content:center;
+    opacity:0; pointer-events:none; transition: opacity .2s; padding:20px;
+  }
+  .modal-overlay.open{ opacity:1; pointer-events:auto; }
+  .modal-box{
+    background: var(--paper); border-radius: 18px; max-width:420px; width:100%;
+    padding: 38px 32px 32px; text-align:center; position:relative;
+    transform: scale(0.94); transition: transform .2s;
+  }
+  .modal-overlay.open .modal-box{ transform: scale(1); }
+  .modal-close{
+    position:absolute; top:16px; right:16px; background:none;
+    font-size:20px; color: var(--ink-soft);
+  }
+  .modal-badge{
+    width:64px; height:64px; border-radius:50%; background: var(--gold-pale);
+    border: 1.6px solid var(--gold); display:flex; align-items:center; justify-content:center;
+    margin: 0 auto 18px; font-family:'Fraunces',serif; font-weight:700; color:var(--navy); font-size:20px;
+  }
+  .modal-box h3{ font-size: 23px; margin-bottom:10px; }
+  .modal-box p{ color: var(--ink-soft); font-size:14.5px; line-height:1.55; margin-bottom:22px; }
+  .modal-pkg-name{ color: var(--navy); font-weight:700; }
+  .modal-whatsapp-btn{
+    background: #3C7A5C; color:#fff; padding:14px 20px; border-radius:10px;
+    font-weight:700; font-size:15px; width:100%; display:flex; align-items:center;
+    justify-content:center; gap:10px;
+  }
+  .modal-skip{ margin-top:14px; font-size:13px; color: var(--ink-soft); display:inline-block; }
+
+  /* ===== TOAST ===== */
+  .toast{
+    position: fixed; bottom: 28px; left:50%; transform: translateX(-50%) translateY(20px);
+    background: var(--navy); color:#fff; padding: 14px 22px; border-radius: 10px;
+    font-size: 14px; font-weight:600; z-index: 120; opacity:0; pointer-events:none;
+    transition: all .25s; display:flex; align-items:center; gap:10px;
+    box-shadow: 0 10px 24px rgba(0,0,0,0.2);
+  }
+  .toast.show{ opacity:1; transform: translateX(-50%) translateY(0); pointer-events:auto; }
+
+  /* ===== RESPONSIVE ===== */
+  @media (max-width: 900px){
+    .hero .wrap{ grid-template-columns:1fr; }
+    .hero{ padding: 56px 0 48px; text-align:center; }
+    .hero p.lead{ margin:0 auto 26px; }
+    .hero-ctas{ justify-content:center; }
+    .hero-stats{ justify-content:center; }
+    .signature-wrap{ margin-top: 20px; max-width: 300px; }
+    .packages, .ads-grid{ grid-template-columns:1fr; }
+    .steps{ grid-template-columns: 1fr 1fr; }
+    .footer-top{ grid-template-columns:1fr; gap:32px; }
+    .navlinks{ display:none; }
+    .hero h1{ font-size: 36px; }
+    .section-head h2{ font-size:28px; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="nav">
+    <div class="brand">
+      <div class="brand-mark">E</div>
+      <div class="brand-name">Eagle Services</div>
+    </div>
+    <nav class="navlinks">
+      <a href="#pachete">Pachete site-uri</a>
+      <a href="#reclame">Reclame</a>
+      <a href="#proces">Cum lucrăm</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <button class="cart-btn" onclick="openCart()">
+      <span>Coș</span>
+      <span class="cart-count" id="cartCount">0</span>
+    </button>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="wrap">
+    <div>
+      <div class="eyebrow">Web design &amp; reclame · România</div>
+      <h1>Prezență online care aduce <em>clienți reali</em>, nu doar vizite.</h1>
+      <p class="lead">Construim site-ul afacerii tale și sistemul de reclame din spatele lui — fără termeni tehnici, fără promisiuni goale. Doar un proces clar, de la prima discuție până la primul client adus prin Google sau Meta.</p>
+      <div class="hero-ctas">
+        <a href="#pachete" class="btn-primary">Vezi pachetele de site-uri →</a>
+        <a href="#reclame" class="btn-ghost">Servicii de reclame</a>
+      </div>
+      <div class="hero-stats">
+        <div class="hero-stat"><div class="num">3</div><div class="lbl">Niveluri de site,<br>de la 299€</div></div>
+        <div class="hero-stat"><div class="num">100%</div><div class="lbl">Colaborare<br>online, oriunde</div></div>
+        <div class="hero-stat"><div class="num">30 zile</div><div class="lbl">Garanție de<br>satisfacție</div></div>
+      </div>
+    </div>
+    <div class="signature-wrap">
+      <svg class="network" viewBox="0 0 400 400">
+        <g id="netLines"></g>
+        <g id="netNodes"></g>
+        <circle class="net-core-ring" cx="200" cy="200" r="58"></circle>
+        <circle class="net-core" cx="200" cy="200" r="50"></circle>
+        <text class="net-label" x="200" y="206" text-anchor="middle">EAGLE</text>
+      </svg>
+    </div>
+  </div>
+</section>
+
+<section id="pachete" class="alt-bg">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="eyebrow">Site-uri de prezentare</div>
+      <h2>Trei niveluri, gândite pentru afaceri reale</h2>
+      <p>Alege pachetul potrivit pentru momentul în care e afacerea ta acum. Poți oricând trece de la Start la Profesional pe măsură ce crești.</p>
+    </div>
+    <div class="packages">
+
+      <div class="pkg-card" data-id="start" data-name="Pachet Start" data-price="349">
+        <div class="pkg-tag">Nivel 1</div>
+        <div class="pkg-name">Start</div>
+        <div class="pkg-price">299–499€ <span>/ proiect</span></div>
+        <p class="pkg-desc">Prezență online profesională și rapidă pentru afaceri care nu au încă un site.</p>
+        <ul class="pkg-features">
+          <li>Site cu 1–3 pagini, design personalizat</li>
+          <li>Optimizat complet pentru mobil</li>
+          <li>Buton de contact rapid (WhatsApp/telefon)</li>
+          <li>Optimizare de bază Google Business</li>
+          <li>Livrare în 5–7 zile lucrătoare</li>
+        </ul>
+        <button class="pkg-add-btn" onclick="addToCart('start','Pachet Start',349)">Adaugă în coș</button>
+      </div>
+
+      <div class="pkg-card featured" data-id="profesional" data-name="Pachet Profesional" data-price="849">
+        <div class="pkg-tag">Cel mai cerut</div>
+        <div class="pkg-name">Profesional</div>
+        <div class="pkg-price">699–999€ <span>/ proiect</span></div>
+        <p class="pkg-desc">Site complet, optimizat SEO, cu strategie Google Business — pentru afaceri care vor vizibilitate reală.</p>
+        <ul class="pkg-features">
+          <li>Site cu 5–8 pagini, design elaborat</li>
+          <li>SEO de bază pentru Google</li>
+          <li>Formular de contact / programări</li>
+          <li>Google Business complet + postări</li>
+          <li>3 luni mentenanță inclusă</li>
+        </ul>
+        <button class="pkg-add-btn" onclick="addToCart('profesional','Pachet Profesional',849)">Adaugă în coș</button>
+      </div>
+
+      <div class="pkg-card" data-id="premium" data-name="Pachet Premium" data-price="2299">
+        <div class="pkg-tag">Nivel 3</div>
+        <div class="pkg-name">Premium</div>
+        <div class="pkg-price">2299€ <span>/ proiect</span></div>
+        <p class="pkg-desc">Sistem complet: site 100% custom + strategie inițială de reclame Meta Ads.</p>
+        <ul class="pkg-features">
+          <li>Design 100% personalizat, de la zero</li>
+          <li>SEO tehnic avansat</li>
+          <li>Strategie + setup campanie Meta Ads</li>
+          <li>Tracking de conversii instalat</li>
+          <li>6 luni mentenanță + raport lunar</li>
+        </ul>
+        <button class="pkg-add-btn" onclick="addToCart('premium','Pachet Premium',2299)">Adaugă în coș</button>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<section id="reclame">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="eyebrow">Management reclame</div>
+      <h2>Servicii separate de promovare, pe canalul potrivit pentru tine</h2>
+      <p>Fiecare platformă are alt public și alt mod de a converti. Alegem împreună canalul potrivit pentru afacerea ta, sau le combinăm pentru acoperire completă.</p>
+    </div>
+    <div class="ads-grid">
+
+      <div class="ads-card">
+        <div class="ads-icon">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M12 2C6.48 2 2 6.48 2 12c0 4.84 3.44 8.87 8 9.8v-6.92H7.9v-2.88H10V9.41c0-2.07 1.23-3.21 3.11-3.21.88 0 1.8.16 1.8.16v2.6h-1.01c-1 0-1.31.62-1.31 1.26v1.78h2.23l-.36 2.88h-1.87V21.8c4.56-.93 8-4.96 8-9.8 0-5.52-4.48-10-10-10z" fill="#E8C893"/></svg>
+        </div>
+        <h3>Meta Ads</h3>
+        <p>Campanii pe Facebook &amp; Instagram, targetate pe zona ta, cu obiectiv clar: mesaje, lead-uri sau vânzări directe. Setup audiență, creative-uri, pixel și optimizare continuă.</p>
+        <div class="ads-price-row">
+          <div class="ads-price">100€ – 1000€</div>
+          <div class="ads-price-note">/ lună, fără bugetul de reclame</div>
+        </div>
+        <a href="#contact" class="ads-cta">Discută un plan</a>
+      </div>
+
+      <div class="ads-card">
+        <div class="ads-icon">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M21.35 11.1h-9.17v2.73h6.51c-.33 3.81-3.5 5.44-6.5 5.44C8.36 19.27 5 16.25 5 12c0-4.1 3.2-7.27 7.2-7.27 3.09 0 4.9 1.97 4.9 1.97L19 4.72S16.56 2 12.1 2C6.42 2 2.03 6.8 2.03 12c0 5.05 4.13 10 10.22 10 5.35 0 9.25-3.67 9.25-9.09 0-1.15-.15-1.81-.15-1.81z" fill="#E8C893"/></svg>
+        </div>
+        <h3>Google Ads</h3>
+        <p>Apari exact când clienții te caută activ pe Google. Cercetare cuvinte cheie, anunțuri de căutare, configurare conversii și optimizare lunară a bugetului.</p>
+        <div class="ads-price-row">
+          <div class="ads-price">100€ – 1000€</div>
+          <div class="ads-price-note">/ lună, fără bugetul de reclame</div>
+        </div>
+        <a href="#contact" class="ads-cta">Discută un plan</a>
+      </div>
+
+      <div class="ads-card">
+        <div class="ads-icon">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M16.6 5.82s.51.5 0 0A4.278 4.278 0 0 1 15.54 3h-3.09v12.4a2.59 2.59 0 1 1-2.6-2.59 2.51 2.51 0 0 1 .79.13V9.4a5.7 5.7 0 0 0-.79-.05 5.61 5.61 0 1 0 5.6 5.61V9.32a7.4 7.4 0 0 0 4.32 1.38V7.62a4.28 4.28 0 0 1-2.97-1.8z" fill="#E8C893"/></svg>
+        </div>
+        <h3>TikTok Ads</h3>
+        <p>Pentru afaceri care vor să atragă un public mai tânăr și conținut video autentic. Strategie de creative-uri, targetare pe interese locale și management campanii.</p>
+        <div class="ads-price-row">
+          <div class="ads-price">100€ – 1000€</div>
+          <div class="ads-price-note">/ lună, fără bugetul de reclame</div>
+        </div>
+        <a href="#contact" class="ads-cta">Discută un plan</a>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<section id="proces" class="alt-bg">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="eyebrow">Procesul de colaborare</div>
+      <h2>De la prima discuție, la primul client adus de site</h2>
+    </div>
+    <div class="steps">
+      <div class="step">
+        <span class="step-num">01</span>
+        <h3>Discuție inițială</h3>
+        <p>Stabilim nevoile afacerii tale și alegem pachetul potrivit, fără presiune.</p>
+      </div>
+      <div class="step">
+        <span class="step-num">02</span>
+        <h3>Colectare materiale</h3>
+        <p>Îmi trimiți logo, poze și informații despre serviciile sau produsele tale.</p>
+      </div>
+      <div class="step">
+        <span class="step-num">03</span>
+        <h3>Construire &amp; predare</h3>
+        <p>Construiesc site-ul, îl revizuim împreună și îl facem public.</p>
+      </div>
+      <div class="step">
+        <span class="step-num">04</span>
+        <h3>Mentenanță &amp; creștere</h3>
+        <p>Continui cu suport tehnic, SEO și, opțional, campanii de reclame.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="wrap">
+    <div class="section-head" style="margin: 0 auto; text-align:center;">
+      <div class="eyebrow">Hai să vorbim</div>
+      <h2>Pregătit să-ți construiești prezența online?</h2>
+      <p style="margin: 14px auto 0;">Trimite-mi un mesaj cu ce te interesează — un pachet de site sau o campanie de reclame — și răspund personal, de obicei în aceeași zi.</p>
+    </div>
+    <div style="display:flex; justify-content:center; gap:16px; margin-top:32px; flex-wrap:wrap;">
+      <a href="https://wa.me/40727043329" class="btn-primary" target="_blank">Scrie pe WhatsApp →</a>
+      <a href="mailto:bajanlaurentiu13@gmail.com" class="btn-ghost">Trimite email</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <div class="brand" style="margin-bottom:14px;">
+          <div class="brand-mark" style="border-color: var(--gold-light);">E</div>
+          <div class="brand-name">Eagle Services</div>
+        </div>
+        <p>Web design și management de reclame pentru afaceri mici și mijlocii din toată România.</p>
+      </div>
+      <div>
+        <h3>Servicii</h3>
+        <a class="flink" href="#pachete">Pachete site-uri</a>
+        <a class="flink" href="#reclame">Meta / Google / TikTok Ads</a>
+        <a class="flink" href="#proces">Cum lucrăm</a>
+      </div>
+      <div>
+        <h3>Contact</h3>
+        <a class="flink" href="tel:+40727043329">0727 043 329</a>
+        <a class="flink" href="mailto:bajanlaurentiu13@gmail.com">bajanlaurentiu13@gmail.com</a>
+        <a class="flink" href="https://wa.me/40727043329" target="_blank">WhatsApp</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 Eagle Services. Toate drepturile rezervate.</span>
+      <span>România</span>
+    </div>
+  </div>
+</footer>
+
+<!-- CART DRAWER -->
+<div class="cart-overlay" id="cartOverlay" onclick="closeCart()"></div>
+<div class="cart-drawer" id="cartDrawer">
+  <div class="cart-head">
+    <h3>Coșul tău</h3>
+    <button class="cart-close" onclick="closeCart()">&times;</button>
+  </div>
+  <div class="cart-items" id="cartItems">
+    <div class="cart-empty">Coșul este gol momentan.<br>Alege un pachet de site mai sus.</div>
+  </div>
+  <div class="cart-footer">
+    <div class="cart-total-row"><span>Total estimat</span><span id="cartTotal">0€</span></div>
+    <button class="cart-checkout-btn" onclick="checkout()">Trimite cererea pe WhatsApp</button>
+  </div>
+</div>
+
+<!-- DISCOUNT MODAL -->
+<div class="modal-overlay" id="discountModal">
+  <div class="modal-box">
+    <button class="modal-close" onclick="closeModal()">&times;</button>
+    <div class="modal-badge">-10%</div>
+    <h3>Ofertă specială pentru tine</h3>
+    <p>Ai ales <span class="modal-pkg-name" id="modalPkgName">Pachetul Start</span>. Scrie-ne acum pe WhatsApp și primești <strong>10% reducere</strong> la acest pachet.</p>
+    <a href="#" id="modalWhatsappBtn" class="modal-whatsapp-btn" target="_blank">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="white"><path d="M12 2C6.48 2 2 6.48 2 12c0 1.85.5 3.58 1.38 5.07L2 22l5.07-1.33C8.5 21.5 10.2 22 12 22c5.52 0 10-4.48 10-10S17.52 2 12 2zm0 18c-1.6 0-3.07-.46-4.32-1.26l-.31-.19-3.04.8.81-2.96-.2-.31A7.94 7.94 0 0 1 4 12c0-4.42 3.58-8 8-8s8 3.58 8 8-3.58 8-8 8z"/></svg>
+      Continuă pe WhatsApp
+    </a>
+    <a href="#" class="modal-skip" onclick="closeModal()">Continuă fără reducere</a>
+  </div>
+</div>
+
+<!-- TOAST -->
+<div class="toast" id="toast"></div>
+
+<script>
+  // ===== Signature network graphic =====
+  (function(){
+    const lines = document.getElementById('netLines');
+    const nodes = document.getElementById('netNodes');
+    const center = {x:200, y:200};
+    const points = [
+      {x:90,y:80},{x:200,y:55},{x:310,y:90},
+      {x:340,y:200},{x:310,y:310},{x:200,y:345},
+      {x:90,y:310},{x:60,y:200},
+      {x:150,y:130},{x:255,y:130},{x:255,y:270},{x:150,y:270}
+    ];
+    points.forEach(p=>{
+      const l = document.createElementNS('http://www.w3.org/2000/svg','line');
+      l.setAttribute('x1', center.x); l.setAttribute('y1', center.y);
+      l.setAttribute('x2', p.x); l.setAttribute('y2', p.y);
+      l.setAttribute('class','net-line');
+      lines.appendChild(l);
+    });
+    points.forEach((p,i)=>{
+      const c = document.createElementNS('http://www.w3.org/2000/svg','circle');
+      c.setAttribute('cx', p.x); c.setAttribute('cy', p.y);
+      c.setAttribute('r', i % 3 === 0 ? 7 : 4.5);
+      c.setAttribute('class','net-node');
+      nodes.appendChild(c);
+    });
+  })();
+
+  // ===== Cart logic (in-memory) =====
+  let cart = [];
+
+  function addToCart(id, name, price){
+    cart.push({id, name, price, uid: Date.now()+Math.random()});
+    updateCartUI();
+    showToast(name + ' a fost adăugat în coș');
+    showDiscountModal(name);
+  }
+
+  function removeFromCart(uid){
+    cart = cart.filter(item => item.uid !== uid);
+    updateCartUI();
+  }
+
+  function updateCartUI(){
+    document.getElementById('cartCount').textContent = cart.length;
+    const itemsEl = document.getElementById('cartItems');
+    const totalEl = document.getElementById('cartTotal');
+
+    if(cart.length === 0){
+      itemsEl.innerHTML = '<div class="cart-empty">Coșul este gol momentan.<br>Alege un pachet de site mai sus.</div>';
+      totalEl.textContent = '0€';
+      return;
+    }
+
+    let total = 0;
+    itemsEl.innerHTML = cart.map(item => {
+      total += item.price;
+      return `<div class="cart-item">
+        <div>
+          <div class="cart-item-name">${item.name}</div>
+          <div class="cart-item-meta">Estimare de preț, confirmată în discuția inițială</div>
+          <button class="cart-item-remove" onclick="removeFromCart(${item.uid})">Elimină</button>
+        </div>
+        <div class="cart-item-price">~${item.price}€</div>
+      </div>`;
+    }).join('');
+    totalEl.textContent = '~' + total + '€';
+  }
+
+  function openCart(){
+    document.getElementById('cartOverlay').classList.add('open');
+    document.getElementById('cartDrawer').classList.add('open');
+  }
+  function closeCart(){
+    document.getElementById('cartOverlay').classList.remove('open');
+    document.getElementById('cartDrawer').classList.remove('open');
+  }
+
+  function checkout(){
+    if(cart.length === 0){
+      showToast('Adaugă cel puțin un pachet în coș');
+      return;
+    }
+    const names = cart.map(i => i.name).join(', ');
+    const total = cart.reduce((s,i)=>s+i.price,0);
+    const msg = `Salut! Sunt interesat de: ${names}. Buget estimat discutat: ~${total}€. Putem vorbi despre detalii?`;
+    window.open('https://wa.me/40727043329?text=' + encodeURIComponent(msg), '_blank');
+  }
+
+  // ===== Discount modal =====
+  function showDiscountModal(pkgName){
+    document.getElementById('modalPkgName').textContent = pkgName;
+    const msg = `Salut! Vreau să profit de reducerea de 10% pentru ${pkgName}.`;
+    document.getElementById('modalWhatsappBtn').href = 'https://wa.me/40727043329?text=' + encodeURIComponent(msg);
+    document.getElementById('discountModal').classList.add('open');
+  }
+  function closeModal(){
+    document.getElementById('discountModal').classList.remove('open');
+  }
+
+  // ===== Toast =====
+  let toastTimer;
+  function showToast(text){
+    const t = document.getElementById('toast');
+    t.textContent = text;
+    t.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(()=> t.classList.remove('show'), 2600);
+  }
+</script>
+
+</body>
+</html>
